@@ -110,6 +110,7 @@ export default function ServicesSection() {
                     alt={service.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
+                    loading="lazy"
                     style={{ objectFit: 'cover', transition: 'transform 0.5s ease' }}
                     onMouseEnter={(e) => (e.target as HTMLElement).style.transform = 'scale(1.05)'}
                     onMouseLeave={(e) => (e.target as HTMLElement).style.transform = 'scale(1)'}

@@ -73,7 +73,9 @@ export default function ServicePageLayout({ data }: Props) {
               alt={`${data.title} - فخر الخليج للمقاولات الدمام`}
               fill
               sizes="100vw"
-              priority
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
               style={{ objectFit: 'cover' }}
             />
             <div style={{
@@ -166,6 +168,7 @@ export default function ServicePageLayout({ data }: Props) {
                   style={{
                     width: '100%',
                     height: '450px',
+                    aspectRatio: '2 / 1',
                     objectFit: 'cover',
                     borderRadius: '16px',
                     boxShadow: '0 10px 30px rgba(0,0,0,0.1)',

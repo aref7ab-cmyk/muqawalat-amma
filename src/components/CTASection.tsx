@@ -21,7 +21,8 @@ export default function CTASection() {
           src="/images/8.jpg"
           alt="مشاريع فخر الخليج للمقاولات العامة"
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes="100vw"
+          loading="lazy"
           style={{ objectFit: 'cover' }}
         />
         <div style={{

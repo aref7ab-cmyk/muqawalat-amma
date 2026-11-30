@@ -140,6 +140,7 @@ export default function ServicesIndexPage() {
                         alt={service.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
+                        loading="lazy"
                         style={{ objectFit: 'cover', transition: 'transform 0.4s ease' }}
                       />
                       <div style={{

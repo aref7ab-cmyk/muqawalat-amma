@@ -1,26 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
 import { handleWhatsAppClick, trackEvent } from '@/lib/analytics';
 
 const WA_HREF = 'https://wa.me/966552219925';
 
 export default function HeroSection() {
-  const [loaded, setLoaded] = useState(false);
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  // Use a layout effect to set loaded as soon as DOM is ready
-  // (runs synchronously after render, avoids cascading-render lint warning)
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setLoaded(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-
   return (
     <section
       id="home"
-      ref={heroRef}
       style={{
         position: 'relative',
         minHeight: '100vh',
@@ -29,15 +17,17 @@ export default function HeroSection() {
         overflow: 'hidden',
       }}
     >
-      {/* Background image */}
+      {/* Background image (LCP element) */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
         <Image
-          src="/images/5.jpg"
+          src="/images/hero-5.webp"
           alt="فخر الخليج للمقاولات العامة - مظلات وسواتر وهناجر في الدمام"
           fill
           sizes="100vw"
-          priority
+          loading="eager"
           fetchPriority="high"
+          decoding="sync"
+          unoptimized
           style={{ objectFit: 'cover', objectPosition: 'center' }}
         />
         {/* Dark overlay with gradient */}
@@ -78,7 +68,7 @@ export default function HeroSection() {
         zIndex: 1,
       }} />
 
-      {/* Content */}
+      {/* Content — immediately visible on initial paint so LCP is never delayed by JS */}
       <div className="container" style={{ position: 'relative', zIndex: 2, padding: '8rem 1.5rem 5rem' }}>
         <div style={{ maxWidth: '750px' }}>
           {/* Badge */}
@@ -92,9 +82,6 @@ export default function HeroSection() {
               borderRadius: '50px',
               padding: '0.4rem 1.2rem',
               marginBottom: '1.75rem',
-              opacity: loaded ? 1 : 0,
-              transform: loaded ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'all 0.6s ease 0.1s',
             }}
           >
             <span style={{
@@ -117,9 +104,6 @@ export default function HeroSection() {
               fontWeight: 900,
               lineHeight: 1.2,
               marginBottom: '1.5rem',
-              opacity: loaded ? 1 : 0,
-              transform: loaded ? 'translateY(0)' : 'translateY(30px)',
-              transition: 'all 0.7s ease 0.2s',
             }}
           >
             <span style={{ color: 'var(--color-white)', display: 'block' }}>فخر الخليج | مظلات وسواتر</span>
@@ -134,9 +118,6 @@ export default function HeroSection() {
               marginBottom: '2.5rem',
               lineHeight: 1.9,
               fontWeight: 400,
-              opacity: loaded ? 1 : 0,
-              transform: loaded ? 'translateY(0)' : 'translateY(30px)',
-              transition: 'all 0.7s ease 0.35s',
             }}
           >
             حلول متكاملة لأعمال المقاولات والهياكل الحديدية والمستودعات والمظلات والسواتر
@@ -152,9 +133,6 @@ export default function HeroSection() {
               display: 'flex',
               gap: '1rem',
               flexWrap: 'wrap',
-              opacity: loaded ? 1 : 0,
-              transform: loaded ? 'translateY(0)' : 'translateY(30px)',
-              transition: 'all 0.7s ease 0.5s',
             }}
           >
             <a href="#contact" id="hero-contact-btn" className="btn-primary" style={{ fontSize: '1.05rem', padding: '1rem 2.25rem' }}>
@@ -192,8 +170,6 @@ export default function HeroSection() {
               gap: '2.5rem',
               marginTop: '3.5rem',
               flexWrap: 'wrap',
-              opacity: loaded ? 1 : 0,
-              transition: 'all 0.7s ease 0.7s',
             }}
           >
             {[
@@ -230,8 +206,6 @@ export default function HeroSection() {
         alignItems: 'center',
         gap: '0.5rem',
         zIndex: 2,
-        opacity: loaded ? 1 : 0,
-        transition: 'opacity 1s ease 1.2s',
       }}>
         <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)', letterSpacing: '0.1em' }}>تصفح</span>
         <div style={{
