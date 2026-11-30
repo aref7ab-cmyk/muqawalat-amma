@@ -1,19 +1,28 @@
 import type { Metadata } from 'next';
 import ServicePageLayout from '@/components/ServicePageLayout';
+import { buildServiceSchema } from '@/lib/schema';
 
 const BASE_URL = 'https://fekr-alkhaleej.com';
 const SLUG = 'hayakil-hadidiya-aldammam';
 
 export const metadata: Metadata = {
-  title: 'هياكل حديدية الدمام - تصنيع وتركيب',
-  description: 'فخر الخليج للمقاولات تقدم تصنيع وتركيب هياكل حديدية في الدمام لجميع الأغراض الإنشائية والتجارية بمواصفات هندسية دقيقة. اتصل 0552219925',
+  title: 'هياكل حديدية الدمام | تصنيع وتركيب هياكل معدنية',
+  description: 'تصنيع وتركيب هياكل حديدية للهناجر والمستودعات والمباني والأسقف المعدنية في الدمام والخبر والجبيل. هياكل معدنية مقاومة للصدأ والرطوبة بمواصفات هندسية دقيقة. اتصل 0552219925.',
   alternates: { canonical: `${BASE_URL}/khadamat/${SLUG}` },
 };
 
+const serviceSchema = buildServiceSchema({
+  name: 'تصنيع وتركيب هياكل حديدية الدمام',
+  description: 'تصنيع وتركيب هياكل حديدية ومعدنية للهناجر والمستودعات والمباني في الدمام والخبر والجبيل.',
+  slug: SLUG,
+  areaServed: ['الدمام', 'الخبر', 'الجبيل'],
+});
+
 const data = {
+  slug: SLUG,
   title: 'هياكل حديدية الدمام',
-  subtitle: 'تصنيع وتركيب هياكل حديدية بمواصفات هندسية دقيقة لجميع الأغراض الإنشائية في الدمام',
-  description: 'تقدم شركة فخر الخليج للمقاولات العامة خدمة تصنيع وتركيب الهياكل الحديدية في الدمام لمختلف الأغراض الإنشائية والصناعية والتجارية. نمتلك كوادر متخصصة في اللحام والتشكيل والتركيب باستخدام أجود أنواع الحديد والصلب.',
+  subtitle: 'تصنيع وتركيب هياكل حديدية ومعدنية بمواصفات هندسية دقيقة للمشاريع في الدمام والخبر والجبيل',
+  description: 'تقدم شركة فخر الخليج للمقاولات العامة خدمة تصنيع وتركيب الهياكل الحديدية في الدمام والخبر والجبيل لمختلف الأغراض الإنشائية والصناعية والتجارية. نمتلك كوادر متخصصة في التشكيل واللحام والتركيب باستخدام قطاعات حديد وصلب عالية الجودة مع معالجات ودهانات مقاومة للصدأ والرطوبة البحرية في المنطقة الشرقية.',
   image: '/images/7.jpg',
   features: [
     'هياكل حديدية للمباني التجارية والصناعية',
@@ -33,5 +42,13 @@ const data = {
 };
 
 export default function Page() {
-  return <ServicePageLayout data={data} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <ServicePageLayout data={data} />
+    </>
+  );
 }

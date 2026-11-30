@@ -134,15 +134,15 @@ export default function Footer() {
             </h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {[
-                { label: 'الرئيسية', href: '#home' },
-                { label: 'من نحن', href: '#about' },
-                { label: 'خدماتنا', href: '#services' },
-                { label: 'معرض الأعمال', href: '#portfolio' },
-                { label: 'الأسئلة الشائعة', href: '#faq' },
-                { label: 'تواصل معنا', href: '#contact' },
+                { label: 'الرئيسية', href: '/#home' },
+                { label: 'من نحن', href: '/#about' },
+                { label: 'خدماتنا', href: '/#services' },
+                { label: 'معرض الأعمال', href: '/#portfolio' },
+                { label: 'الأسئلة الشائعة', href: '/#faq' },
+                { label: 'تواصل معنا', href: '/#contact' },
               ].map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     style={{
                       color: '#5a6e5a',
@@ -153,12 +153,12 @@ export default function Footer() {
                       alignItems: 'center',
                       gap: '0.4rem',
                     }}
-                    onMouseEnter={(e) => (e.target as HTMLElement).style.color = 'var(--color-gold)'}
-                    onMouseLeave={(e) => (e.target as HTMLElement).style.color = '#5a6e5a'}
+                    onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.color = 'var(--color-gold)'}
+                    onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.color = '#5a6e5a'}
                   >
                     <span style={{ color: 'var(--color-gold)', fontSize: '0.7rem' }}>◆</span>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

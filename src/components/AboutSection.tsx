@@ -66,7 +66,7 @@ export default function AboutSection() {
         {/* Content grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
           gap: '2rem',
           alignItems: 'center',
           marginBottom: '4rem',
@@ -81,9 +81,10 @@ export default function AboutSection() {
           }}>
             <Image
               src="/images/2.jpg"
-              alt="أعمال فخر الخليج للمقاولات العامة"
+              alt="أعمال برجولات وهياكل حديدية - فخر الخليج للمقاولات الدمام"
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              loading="lazy"
               style={{ objectFit: 'cover' }}
             />
             <div style={{

@@ -1,19 +1,28 @@
 import type { Metadata } from 'next';
 import ServicePageLayout from '@/components/ServicePageLayout';
+import { buildServiceSchema } from '@/lib/schema';
 
 const BASE_URL = 'https://fekr-alkhaleej.com';
 const SLUG = 'tarimeem-wasianah-aldammam';
 
 export const metadata: Metadata = {
-  title: 'ترميم وصيانة الدمام - خدمات ترميم شاملة',
-  description: 'فخر الخليج للمقاولات تقدم خدمات ترميم وصيانة شاملة في الدمام للمباني والمنشآت. ترميم واجهات، تشطيبات داخلية وخارجية. اتصل 0552219925',
+  title: 'ترميم وصيانة الدمام | ترميم مظلات وسواتر وأسطح',
+  description: 'ترميم وصيانة المظلات والسواتر والهناجر والأسطح والدهانات في الدمام والخبر والقطيف وسيهات. صيانة دورية وعزل مائي وحراري بأفضل الأسعار. اتصل 0552219925.',
   alternates: { canonical: `${BASE_URL}/khadamat/${SLUG}` },
 };
 
+const serviceSchema = buildServiceSchema({
+  name: 'ترميم وصيانة الدمام',
+  description: 'ترميم وصيانة المظلات والسواتر والهناجر والأسطح والواجهات والدهانات في الدمام والخبر والقطيف وسيهات.',
+  slug: SLUG,
+  areaServed: ['الدمام', 'الخبر', 'القطيف', 'سيهات'],
+});
+
 const data = {
+  slug: SLUG,
   title: 'ترميم وصيانة الدمام',
-  subtitle: 'خدمات ترميم وصيانة شاملة للمباني والمنشآت في الدمام بكفاءة واحترافية',
-  description: 'تقدم شركة فخر الخليج للمقاولات العامة خدمات الترميم والصيانة الشاملة في الدمام للمباني السكنية والتجارية والصناعية. نتميز بسرعة الاستجابة والجودة في التنفيذ مع الحرص على تقليل الإزعاج خلال فترة العمل.',
+  subtitle: 'خدمات ترميم وصيانة شاملة للمظلات والسواتر والهناجر والمباني في الدمام والخبر والقطيف وسيهات',
+  description: 'تقدم شركة فخر الخليج للمقاولات العامة خدمات الترميم والصيانة الشاملة في الدمام والخبر والقطيف وسيهات للمباني السكنية والتجارية والصناعية. تشمل خدماتنا صيانة وتجديد أقمشة المظلات (PVC وبولي إيثيلين)، وإصلاح السواتر والهناجر وألواح الساندوتش بانل والشينكو، إضافة إلى ترميم الواجهات والأسطح والدهانات وأعمال العزل المائي والحراري.',
   image: '/images/4.jpg',
   features: [
     'ترميم واجهات المباني وإصلاح الشقوق والتشققات',
@@ -33,5 +42,13 @@ const data = {
 };
 
 export default function Page() {
-  return <ServicePageLayout data={data} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <ServicePageLayout data={data} />
+    </>
+  );
 }

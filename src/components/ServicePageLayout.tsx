@@ -1,11 +1,13 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { handleWhatsAppClick, handlePhoneClick, handleQuoteClick, trackEvent } from '@/lib/analytics';
 
 export interface ServicePageData {
+  slug?: string;
   title: string;
   subtitle: string;
   description: string;
@@ -22,9 +24,37 @@ const PHONE = '0552219925';
 const WA_HREF = 'https://wa.me/966552219925';
 const TEL_HREF = 'tel:0552219925';
 
+const BASE_URL = 'https://fekr-alkhaleej.com';
+
+const SLUG_BY_TITLE: Record<string, string> = {
+  'مظلات الدمام': 'mazallat-aldammam',
+  'سواتر الدمام': 'sawatir-aldammam',
+  'هناجر ومستودعات الدمام': 'hanajir-almustodaat-aldammam',
+  'هياكل حديدية الدمام': 'hayakil-hadidiya-aldammam',
+  'برجولات الدمام': 'barjolat-aldammam',
+  'ترميم وصيانة الدمام': 'tarimeem-wasianah-aldammam',
+};
+
 export default function ServicePageLayout({ data }: Props) {
+  const resolvedSlug = data.slug ?? SLUG_BY_TITLE[data.title];
+  const serviceUrl = resolvedSlug ? `${BASE_URL}/khadamat/${resolvedSlug}` : `${BASE_URL}/khadamat`;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE_URL },
+      { "@type": "ListItem", "position": 2, "name": "خدماتنا", "item": `${BASE_URL}/khadamat` },
+      { "@type": "ListItem", "position": 3, "name": data.title, "item": serviceUrl },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Navbar />
       <main>
         {/* Hero */}
@@ -38,16 +68,13 @@ export default function ServicePageLayout({ data }: Props) {
           }}
         >
           <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-            <img
+            <Image
               src={data.image}
-              alt={data.title}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                position: 'absolute',
-                inset: 0,
-              }}
+              alt={`${data.title} - فخر الخليج للمقاولات الدمام`}
+              fill
+              sizes="100vw"
+              priority
+              style={{ objectFit: 'cover' }}
             />
             <div style={{
               position: 'absolute',
@@ -130,10 +157,12 @@ export default function ServicePageLayout({ data }: Props) {
           <div className="container" style={{ maxWidth: '900px' }}>
             {data.image && (
               <div className="mb-8" style={{ marginBottom: '2rem' }}>
-                <img
+                <Image
                   src={data.image}
-                  alt={data.title}
-                  className="w-full h-[500px] object-cover rounded-xl shadow-lg"
+                  alt={`${data.title} في الدمام`}
+                  width={900}
+                  height={450}
+                  loading="lazy"
                   style={{
                     width: '100%',
                     height: '450px',
@@ -162,7 +191,11 @@ export default function ServicePageLayout({ data }: Props) {
         </section>
 
         {/* FAQ */}
-        <section style={{ padding: '5rem 0', background: 'var(--color-dark-2)' }}>
+        <section
+          itemScope
+          itemType="https://schema.org/FAQPage"
+          style={{ padding: '5rem 0', background: 'var(--color-dark-2)' }}
+        >
           <div className="container" style={{ maxWidth: '900px' }}>
             <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--color-white)', marginBottom: '2.5rem', textAlign: 'center' }}>
               أسئلة شائعة عن <span style={{ color: 'var(--color-gold)' }}>{data.title}</span>
@@ -172,6 +205,7 @@ export default function ServicePageLayout({ data }: Props) {
                 <div
                   key={i}
                   itemScope
+                  itemProp="mainEntity"
                   itemType="https://schema.org/Question"
                   style={{
                     background: 'rgba(255,255,255,0.04)',
@@ -186,7 +220,7 @@ export default function ServicePageLayout({ data }: Props) {
                   >
                     {faq.q}
                   </h3>
-                  <div itemScope itemType="https://schema.org/Answer">
+                  <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                     <p itemProp="text" style={{ color: '#8fa68f', lineHeight: 1.9, fontSize: '0.97rem' }}>
                       {faq.a}
                     </p>

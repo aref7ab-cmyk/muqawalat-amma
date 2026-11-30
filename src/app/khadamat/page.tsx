@@ -8,7 +8,7 @@ import CTASection from '@/components/CTASection';
 const BASE_URL = 'https://fekr-alkhaleej.com';
 
 export const metadata: Metadata = {
-  title: 'خدماتنا - فخر الخليج للمقاولات العامة بالدمام',
+  title: 'خدمات المظلات والسواتر والهناجر والترميم في الدمام',
   description: 'دليل خدمات شركة فخر الخليج للمقاولات العامة في الدمام والشرقية: مظلات، سواتر، هناجر ومستودعات، هياكل حديدية، برجولات، وترميم وصيانة شاملة. اتصل 0552219925.',
   alternates: { canonical: `${BASE_URL}/khadamat` },
 };
@@ -45,7 +45,7 @@ const services = [
   {
     title: 'برجولات الدمام',
     desc: 'تصميم وتركيب برجولات خشبية ومعدنية وألومنيوم للحدائق والمسابح والأسطح بلمسات معمارية أنيقة.',
-    img: '/images/3.jpg',
+    img: '/images/2.jpg',
     slug: 'barjolat-aldammam',
     features: ['برجولات خشبية طبيعية وصناعية', 'برجولات معدنية مودرن', 'إمكانية إضافة تظليل وإضاءة ديكورية'],
   },
@@ -114,7 +114,7 @@ export default function ServicesIndexPage() {
           <div className="container">
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
               gap: '2rem',
             }}>
               {services.map((service, index) => (

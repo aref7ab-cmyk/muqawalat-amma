@@ -8,12 +8,12 @@ const WA_HREF = 'https://wa.me/966552219925';
 const TEL_HREF = 'tel:0552219925';
 
 const navLinks = [
-  { label: 'الرئيسية', href: '#home' },
-  { label: 'من نحن', href: '#about' },
-  { label: 'خدماتنا', href: '#services' },
-  { label: 'معرض الأعمال', href: '#portfolio' },
-  { label: 'الأسئلة الشائعة', href: '#faq' },
-  { label: 'تواصل معنا', href: '#contact' },
+  { label: 'الرئيسية', href: '/#home' },
+  { label: 'من نحن', href: '/#about' },
+  { label: 'خدماتنا', href: '/#services' },
+  { label: 'معرض الأعمال', href: '/#portfolio' },
+  { label: 'الأسئلة الشائعة', href: '/#faq' },
+  { label: 'تواصل معنا', href: '/#contact' },
 ];
 
 export default function Navbar() {
@@ -52,7 +52,7 @@ export default function Navbar() {
       >
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           {/* Logo */}
-          <Link href="#home" onClick={handleLinkClick} style={{ textDecoration: 'none' }}>
+          <Link href="/#home" onClick={handleLinkClick} style={{ textDecoration: 'none' }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
               <span style={{
                 fontSize: '1.4rem',
@@ -86,7 +86,7 @@ export default function Navbar() {
           >
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   style={{
                     color: 'rgba(255,255,255,0.85)',
@@ -99,16 +99,16 @@ export default function Navbar() {
                     display: 'block',
                   }}
                   onMouseEnter={(e) => {
-                    (e.target as HTMLElement).style.color = 'var(--color-gold)';
-                    (e.target as HTMLElement).style.background = 'rgba(201,168,76,0.1)';
+                    e.currentTarget.style.color = 'var(--color-gold)';
+                    e.currentTarget.style.background = 'rgba(201,168,76,0.1)';
                   }}
                   onMouseLeave={(e) => {
-                    (e.target as HTMLElement).style.color = 'rgba(255,255,255,0.85)';
-                    (e.target as HTMLElement).style.background = 'transparent';
+                    e.currentTarget.style.color = 'rgba(255,255,255,0.85)';
+                    e.currentTarget.style.background = 'transparent';
                   }}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li>
@@ -171,6 +171,7 @@ export default function Navbar() {
             }}
             className="hamburger-btn"
             aria-label="فتح القائمة"
+            aria-expanded={isOpen}
           >
             <span style={{
               display: 'block',
@@ -225,7 +226,7 @@ export default function Navbar() {
         }}
       >
         {navLinks.map((link, i) => (
-          <a
+          <Link
             key={link.href}
             href={link.href}
             onClick={handleLinkClick}
@@ -241,11 +242,11 @@ export default function Navbar() {
               transition: 'color 0.2s ease',
               animationDelay: `${i * 0.05}s`,
             }}
-            onMouseEnter={(e) => (e.target as HTMLElement).style.color = 'var(--color-gold)'}
-            onMouseLeave={(e) => (e.target as HTMLElement).style.color = 'var(--color-white)'}
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-gold)')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--color-white)')}
           >
             {link.label}
-          </a>
+          </Link>
         ))}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
           <button id="mobile-call-btn" className="btn-primary" onClick={() => { handlePhoneClick(TEL_HREF); handleLinkClick(); }} style={{ border: 'none', cursor: 'pointer' }}>

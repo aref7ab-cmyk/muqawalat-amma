@@ -33,10 +33,11 @@ export default function HeroSection() {
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
         <Image
           src="/images/5.jpg"
-          alt="فخر الخليج للمقاولات العامة - أعمال هياكل حديدية"
+          alt="فخر الخليج للمقاولات العامة - مظلات وسواتر وهناجر في الدمام"
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes="100vw"
           priority
+          fetchPriority="high"
           style={{ objectFit: 'cover', objectPosition: 'center' }}
         />
         {/* Dark overlay with gradient */}
@@ -198,7 +199,7 @@ export default function HeroSection() {
             {[
               { label: 'مشروع منجز', value: '٥٠+' },
               { label: 'عميل راضٍ', value: '٤٠+' },
-              { label: 'خدمة متكاملة', value: '٤' },
+              { label: 'خدمة متكاملة', value: '٦' },
             ].map((stat) => (
               <div key={stat.label} style={{ textAlign: 'center' }}>
                 <div style={{

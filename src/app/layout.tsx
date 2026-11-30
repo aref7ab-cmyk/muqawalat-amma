@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import { Cairo } from "next/font/google";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
+
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "600", "700", "800", "900"],
+  display: "swap",
+  variable: "--font-cairo",
+});
 
 const BASE_URL = "https://fekr-alkhaleej.com";
 
@@ -10,16 +18,16 @@ export const metadata: Metadata = {
     default: "فخر الخليج | مظلات وسواتر وهناجر في الدمام",
     template: "%s | فخر الخليج للمقاولات العامة",
   },
-  description: "تركيب مظلات وسواتر وهناجر ومستودعات في الدمام والخبر - احترافية في التنفيذ، دقة في التفاصيل، وأسعار منافسة.",
-  keywords: "مظلات الدمام, سواتر الدمام, مظلات سيارات الدمام, سواتر حديد الدمام, هناجر الدمام, برجولات الدمام, مقاول مظلات الدمام, هياكل حديدية الدمام",
+  description: "تركيب مظلات وسواتر وهناجر ومستودعات في الدمام والخبر والقطيف والجبيل - احترافية في التنفيذ، دقة في التفاصيل، وأسعار منافسة.",
+  keywords: "مظلات الدمام, سواتر الدمام, مظلات سيارات الدمام, مظلات حدائق الدمام, سواتر حديد الدمام, هناجر الدمام, برجولات الدمام, هياكل حديدية الدمام, مقاول مظلات الدمام, مظلات الخبر, سواتر الخبر, هناجر المنطقة الشرقية",
   authors: [{ name: "فخر الخليج للمقاولات العامة" }],
   robots: { index: true, follow: true },
   alternates: {
     canonical: BASE_URL,
   },
   openGraph: {
-    title: "مظلات وسواتر الدمام - فخر الخليج 0552219925",
-    description: "شركة متخصصة في المظلات والسواتر والهياكل الحديدية والمستودعات في الدمام، المملكة العربية السعودية.",
+    title: "فخر الخليج | مظلات وسواتر وهناجر في الدمام",
+    description: "تركيب مظلات وسواتر وهناجر ومستودعات في الدمام والخبر والقطيف والجبيل. شركة متخصصة في الهياكل الحديدية والبرجولات والترميم.",
     url: BASE_URL,
     type: "website",
     locale: "ar_SA",
@@ -27,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "مظلات وسواتر الدمام - فخر الخليج 0552219925",
-    description: "شركة متخصصة في المظلات والسواتر والهياكل الحديدية في الدمام.",
+    title: "فخر الخليج | مظلات وسواتر وهناجر في الدمام",
+    description: "تركيب مظلات وسواتر وهناجر في الدمام والخبر - فخر الخليج للمقاولات العامة 0552219925.",
   },
 };
 
@@ -38,9 +46,11 @@ const jsonLd = {
   "name": "فخر الخليج للمقاولات العامة",
   "url": BASE_URL,
   "telephone": "+966552219925",
+  "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "الدمام",
+    "addressRegion": "المنطقة الشرقية",
     "addressCountry": "SA",
   },
   "areaServed": [
@@ -48,18 +58,20 @@ const jsonLd = {
     { "@type": "City", "name": "الخبر" },
     { "@type": "City", "name": "الظهران" },
     { "@type": "City", "name": "الجبيل" },
+    { "@type": "City", "name": "القطيف" },
+    { "@type": "City", "name": "سيهات" },
   ],
-  "description": "متخصصون في الهياكل الحديدية والمستودعات، المظلات، السواتر، البرجولات، والترميم والصيانة الشاملة في الدمام",
+  "description": "متخصصون في تركيب المظلات والسواتر والهناجر والمستودعات والبرجولات والهياكل الحديدية والترميم والصيانة الشاملة في الدمام والمنطقة الشرقية",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "خدمات فخر الخليج للمقاولات",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "مظلات الدمام" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "سواتر الدمام" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "هناجر ومستودعات الدمام" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "هياكل حديدية الدمام" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "برجولات الدمام" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ترميم وصيانة الدمام" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "مظلات الدمام", "url": `${BASE_URL}/khadamat/mazallat-aldammam` } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "سواتر الدمام", "url": `${BASE_URL}/khadamat/sawatir-aldammam` } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "هناجر ومستودعات الدمام", "url": `${BASE_URL}/khadamat/hanajir-almustodaat-aldammam` } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "هياكل حديدية الدمام", "url": `${BASE_URL}/khadamat/hayakil-hadidiya-aldammam` } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "برجولات الدمام", "url": `${BASE_URL}/khadamat/barjolat-aldammam` } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ترميم وصيانة الدمام", "url": `${BASE_URL}/khadamat/tarimeem-wasianah-aldammam` } },
     ],
   },
 };
@@ -70,10 +82,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" className={`${cairo.className} ${cairo.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script
           type="application/ld+json"

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Analytics & Conversion Tracking Helper
  *
  * Supports:
@@ -15,8 +15,11 @@ declare global {
   }
 }
 
-/** GA4 Measurement ID — set via Vercel env var */
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
+/** Default GA4 Measurement ID matching site Analytics component */
+export const DEFAULT_GA_ID = 'G-5VRSSL1TKP';
+
+/** GA4 Measurement ID — uses Vercel env var if set, otherwise project default */
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || DEFAULT_GA_ID;
 
 /** Google Ads account ID — set via Vercel env var */
 export const GADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? '';

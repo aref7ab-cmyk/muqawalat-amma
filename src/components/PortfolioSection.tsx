@@ -86,6 +86,15 @@ export default function PortfolioSection() {
             <div
               key={img.id}
               onClick={() => openLightbox(index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openLightbox(index);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`معاينة ${img.alt}`}
               style={{
                 position: 'relative',
                 borderRadius: '12px',
@@ -147,7 +156,29 @@ export default function PortfolioSection() {
           <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
             <button
               onClick={() => setVisibleCount(allImages.length)}
-              className="btn-secondary"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+                padding: '0.85rem 2rem',
+                background: 'transparent',
+                color: '#0a2e1f',
+                fontFamily: 'var(--font-cairo)',
+                fontWeight: 700,
+                fontSize: '1rem',
+                borderRadius: '50px',
+                border: '2px solid #0a2e1f',
+                cursor: 'pointer',
+                transition: 'all 0.3s ease',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#0a2e1f';
+                e.currentTarget.style.color = 'var(--color-white)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'transparent';
+                e.currentTarget.style.color = '#0a2e1f';
+              }}
             >
               عرض جميع الصور ({allImages.length})
             </button>

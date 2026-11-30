@@ -7,7 +7,7 @@ import ContactSection from '@/components/ContactSection';
 const BASE_URL = 'https://fekr-alkhaleej.com';
 
 export const metadata: Metadata = {
-  title: 'تواصل معنا - فخر الخليج للمقاولات العامة بالدمام',
+  title: 'تواصل معنا لطلب عرض سعر في الدمام 0552219925',
   description: 'تواصل مع شركة فخر الخليج للمقاولات العامة في الدمام. اتصال مباشر على 0552219925 أو عبر واتساب للحصول على استشارة فنية وعرض سعر مجاني لمشروعك.',
   alternates: { canonical: `${BASE_URL}/contact` },
 };
